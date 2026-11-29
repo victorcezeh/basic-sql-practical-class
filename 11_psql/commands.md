@@ -1,35 +1,55 @@
-# psql commands: directions for the terminal
+# SQL Shell (psql) commands
 
-This lesson is for the `psql` terminal only. These commands start with a backslash (`\`). They are special instructions understood by psql, not SQL statements. Do not put a semicolon after them.
+This guide is for **SQL Shell (psql)**, installed with PostgreSQL. Open it from the Windows Start menu by searching for **SQL Shell (psql)**. You do not need to open Command Prompt or PowerShell.
 
-First, open psql and connect to the practice database. Type one command, press Enter, and look at the response.
+When SQL Shell asks for Server, Database, Port, and Username, press Enter to accept the values in square brackets, or type the values your instructor gave you. Enter your PostgreSQL password when asked. The password might not appear as you type; that is normal.
 
-- `\l` lists databases. Look for `university` in the list.
-- `\c university` connects to the university database. psql should confirm the new connection.
-- `\dn` lists schemas. After the table lesson, you should see `academic`.
-- `\dt` lists tables visible in the current search path. It may show none if `academic` is not in that path.
-- `\dt academic.*` lists tables in the academic schema. After the table lesson, expect `students`, `courses`, and `student_courses`.
-- `\du` lists PostgreSQL roles. Your list may differ depending on who created them.
-- `\d academic.students` describes the students table: columns, types, and keys.
-- `\conninfo` tells you which database and server you are connected to.
-- `\q` exits psql.
+Once connected, the prompt shows the current database. For example, `postgres=#` means you are connected to `postgres`; `university=#` means you are connected to `university`.
 
-## Run an SQL file from psql
+## Switch databases
 
-Use psql's `\i` command followed by the full path to a file. Replace the example path with the real path on your computer. Use forward slashes in the path:
+Type one backslash followed by `c`, then the database name. Press Enter:
 
 ```text
-\i 'C:/path/to/basic-sql-practical-class/02_tables/01_create_tables.sql'
+\c university
 ```
 
-psql will run the statements in the file and show a response for each one. If you use pgAdmin, open the `.sql` file in Query Tool and use its Run button instead; do not type `\i` into the Query Tool.
+psql should say that you are connected to `university`. If it says the database does not exist, create it while connected to `postgres` by entering this SQL command (including the semicolon), then try `\c university` again:
+
+```sql
+CREATE DATABASE university;
+```
+
+## Handy commands
+
+These are psql commands, not SQL. They start with one backslash and do not need a semicolon.
+
+- `\list` lists databases.
+- `\c university` connects to the university database.
+- `\dn` lists schemas. After the table lesson, you should see `academic`.
+- `\dt` lists tables visible in the current search path.
+- `\dt academic.*` lists tables in the academic schema. After the table lesson, expect `students`, `courses`, and `student_courses`.
+- `\du` lists PostgreSQL roles.
+- `\d academic.students` shows the students table's columns and keys.
+- `\conninfo` shows which database you are connected to.
+- `\q` exits SQL Shell.
+
+## Run a lesson file
+
+The `\i` command tells psql to read and run a file. Type one backslash, a space, and the file's full location in single quotes. Replace the example with the actual location of your project folder:
+
+```text
+\i 'C:/Users/YourName/path-to-project/02_tables/01_create_tables.sql'
+```
+
+Keep the single quotes around the path. After running a file, psql shows a response for each command. Make sure the prompt says `university=#` before running lessons about tables and data.
 
 ## Optional: choose a default schema
 
-A schema is a folder for tables. Our tables are in `academic`, so writing `academic.students` always identifies the right table. You can also tell PostgreSQL to look in `academic` automatically for this connection:
+Our tables are in the `academic` schema, so `academic.students` always names the correct table. This SQL command lets you leave off `academic.` for the rest of the current connection:
 
 ```sql
 SET search_path TO academic, public;
 ```
 
-This is SQL, so it ends with a semicolon. It only changes the current connection's lookup path; the tables are still inside the academic schema.
+This is SQL, so it ends with a semicolon. Beginners can simply keep using full table names like `academic.students` instead.

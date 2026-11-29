@@ -1,38 +1,77 @@
 # PostgreSQL Practical Class: Beginner SQL Practice
 
-Welcome! These folders are a set of small practice lessons for people who are completely new to SQL. We will pretend we are helping a university keep track of students, courses, and course registrations.
+Welcome! These folders are small practice lessons for people who are completely new to SQL. We will pretend we are helping a university keep track of students, courses, and course registrations.
 
-## The four things to remember
+## Four things to remember
 
 - A **database** is a place that holds related information.
 - A **table** is like a grid: it has columns and rows.
 - **SQL** is the language used to ask the database to do things.
 - **PostgreSQL** is the database program that understands SQL.
 
-You can send SQL to PostgreSQL using **pgAdmin** (a graphical application with buttons and windows) or **psql** (a text terminal where you type commands). The SQL files in this course work in either tool. The psql command lesson is only for the psql terminal.
+We will use PostgreSQL's **SQL Shell (psql)**. It is installed with PostgreSQL. You do not need to open Command Prompt or PowerShell, and you do not need to type `psql` as a Windows command.
 
-## Before the first lesson
+## Open SQL Shell and connect
 
-1. Install PostgreSQL, or use the PostgreSQL server supplied by your instructor.
-2. Open pgAdmin or psql and connect to your PostgreSQL server.
-3. You need permission to create a practice database. Ask your instructor if you are unsure.
-4. Go slowly. Read the comments that start with `--` before running each SQL command. Comments are notes for people; PostgreSQL ignores them.
+1. Open the Windows Start menu.
+2. Search for **SQL Shell (psql)** and open it. It may be inside a folder named PostgreSQL and a version number.
+3. SQL Shell will ask several questions. Press Enter to accept each value in brackets, or type the value shown below and press Enter:
+
+```text
+Server [localhost]: localhost
+Database [postgres]: postgres
+Port [5432]: 5432
+Username [postgres]: postgres
+Password for user postgres:
+```
+
+When asked for the password, type the password created during PostgreSQL installation and press Enter. The password may not appear on screen while you type; that is normal.
+
+After connecting, you should see a prompt like:
+
+```text
+postgres=#
+```
+
+This prompt means you are connected to the `postgres` database and can enter commands. The `=#` part may look different for a non-administrator account.
+
+## Create and switch to the practice database
+
+At the `postgres=#` prompt, type this SQL command and press Enter:
+
+```sql
+CREATE DATABASE university;
+```
+
+The semicolon is important: it tells PostgreSQL the command is finished. You should see `CREATE DATABASE` as the response.
+
+Now switch into the new database. Type one backslash followed by `c`, then the database name:
+
+```text
+\c university
+```
+
+You should see a message that you are connected to database `university`. The prompt will now look like:
+
+```text
+university=#
+```
+
+**The prompt tells you which database you are using.** Run the table, data, and practice lessons only after the prompt says `university=#`.
+
+If you see `database "university" already exists`, it has already been created. Do not create it again. At the prompt, type `\c university` to switch to it.
 
 ## Run the lessons in order
 
-### Step 1: Create the practice database
+Each `.sql` file is a small script containing SQL commands and beginner comments. In SQL Shell, you can run a script with the `\i` command and the file's full location. For example:
 
-Connect to the existing database called `postgres`. Open and run `01_setup/01_create_database.sql` once. This creates an empty database called `university`. It does not automatically connect you to that database.
+```text
+\i 'C:/Users/YourName/path-to-project/02_tables/01_create_tables.sql'
+```
 
-If PostgreSQL says `university` already exists, the database has already been created. Do not try to create it again; connect to it and continue.
+Replace the example path with the actual location of the project folder on your computer. Keep the single quotes around the path, especially if a folder name contains spaces. Run one file at a time and read the response before continuing. The prompt should say `university=#` before running the files below.
 
-### Step 2: Connect to university
-
-In pgAdmin, select the `university` database and open its Query Tool. In psql, type `\\c university` and press Enter.
-
-### Step 3: Run the practice files
-
-Open the `.sql` files and run them in this order, one at a time. After each one, read the result before moving on.
+Run these lessons in order:
 
 | Order | File | What happens |
 | --- | --- | --- |
@@ -46,43 +85,24 @@ Open the `.sql` files and run them in this order, one at a time. After each one,
 | 8 | `09_transactions/01_transactions.sql` | Cancels one change, then saves another |
 | Optional | `10_roles/01_roles_and_permissions.sql` | Instructor or database administrator practice only |
 
-`01_setup/01_create_database.sql` is run while connected to `postgres`, before connecting to `university`. Every other SQL lesson is run while connected to `university`.
+The first file, `01_setup/01_create_database.sql`, contains the same `CREATE DATABASE university;` command from above. You can either type that one command at the `postgres=#` prompt as shown, or run the file while connected to `postgres` using `\i` and its full path. Do not run it after switching to university.
 
-### Running files in pgAdmin
+## Check where you are
 
-Use pgAdmin's browser panel to select the right database. Open a `.sql` file in the Query Tool, then click the Run button (often shown as a lightning bolt). The result or a success message appears below the editor. Do not type psql backslash commands into the Query Tool.
+These are psql commands. Type one backslash, not two:
 
-### Running files in psql
+- `\conninfo` shows the current database and connection.
+- `\c university` switches to the university database.
+- `\list` lists the databases.
+- `\dn` lists schemas.
+- `\dt academic.*` lists tables in the academic schema.
+- `\q` exits SQL Shell.
 
-At your computer's terminal, connect to the default database. The exact username depends on your installation:
-
-```text
-psql -U postgres -d postgres
-```
-
-At the `postgres=#` prompt, run the database creation file with psql's `\\i` command. Replace the example path with the actual folder location on your computer:
-
-```text
-\\i 'C:/path/to/basic-sql-practical-class/01_setup/01_create_database.sql'
-```
-
-Then connect to the new database:
-
-```text
-\\c university
-```
-
-Use `\\i` again to run each later file. Example:
-
-```text
-\\i 'C:/path/to/basic-sql-practical-class/02_tables/01_create_tables.sql'
-```
-
-See `11_psql/commands.md` for a friendly list of psql commands.
+For more psql commands, see `11_psql/commands.md`.
 
 ## Beginner reminders
 
-- A semicolon (`;`) tells PostgreSQL that an SQL instruction has ended.
+- A semicolon (`;`) ends an SQL command. psql commands that start with a backslash do not need a semicolon.
 - Text values go inside single quotes, like `'John'`. Numbers do not need quotes.
 - `--` starts a comment. PostgreSQL skips that note when it runs the file.
 - A table is written as `schema_name.table_name`, for example `academic.students`.
@@ -92,4 +112,4 @@ See `11_psql/commands.md` for a friendly list of psql commands.
 - Run the sample data file once. If you run it again, PostgreSQL may report that an email or course code already exists. This is because the examples prevent duplicate emails and course codes.
 - The roles lesson is optional and needs administrator access. Do not create login passwords or superusers for this beginner practice.
 
-If a command gives an error, read it carefully. Check which database you are connected to, that you ran lessons in order, and whether you are using SQL in the Query Tool or psql commands in the psql terminal. Ask your instructor before dropping or resetting a database.
+If a command gives an error, first check that the prompt shows the database you expect and that you ran the lessons in order. Ask your instructor before dropping or resetting a database.
