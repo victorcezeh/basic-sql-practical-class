@@ -1,0 +1,11 @@
+-- LESSON 1: Create the practice database.
+-- BEFORE YOU RUN THIS FILE:
+-- 1. Connect to the existing database named postgres (not university).
+-- 2. Run this file once.
+-- WHAT WILL HAPPEN:
+-- PostgreSQL will create a new empty database named university.
+-- You are still connected to postgres afterwards. Creating a database does not
+-- automatically move your connection into it. Connect to university next.
+-- IF YOU SEE an error saying the database already exists, it was already made.
+-- Do not run this file again; connect to the existing university database.
+CREATE DATABASE university;
