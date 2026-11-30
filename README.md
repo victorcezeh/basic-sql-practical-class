@@ -9,7 +9,14 @@ Welcome! These folders are small practice lessons for people who are completely 
 - **SQL** is the language used to ask the database to do things.
 - **PostgreSQL** is the database program that understands SQL.
 
-We will use PostgreSQL's **SQL Shell (psql)**. It is installed with PostgreSQL. You do not need to open Command Prompt or PowerShell, and you do not need to type `psql` as a Windows command.
+We will use PostgreSQL's **SQL Shell (psql)**. The Windows steps below use the SQL Shell app, so you do not need to open Command Prompt or PowerShell or type `psql` as a Windows command.
+
+## Open psql on macOS or Linux
+
+- **macOS:** install [Postgres.app](https://postgresapp.com/), start the server, then open its `psql` command line.
+- **Linux:** install PostgreSQL with your distribution's package manager, then open psql as the `postgres` system user with `sudo -u postgres psql`.
+
+Once connected, the database commands beginning with `CREATE DATABASE university;` below are the same on every platform.
 
 ## Open SQL Shell and connect
 
@@ -87,6 +94,20 @@ Run these lessons in order:
 
 The first file, `01_setup/01_create_database.sql`, contains the same `CREATE DATABASE university;` command from above. You can either type that one command at the `postgres=#` prompt as shown, or run the file while connected to `postgres` using `\i` and its full path. Do not run it after switching to university.
 
+## Practice and solutions
+
+Each lesson folder contains an `exercises.md` with small prompts to try after the lesson. Write and run your own SQL before checking the corresponding answer file in `solutions/`. Some answers are psql command notes rather than SQL scripts. The roles lesson exercises are conceptual and read-only; role changes are for an instructor or database administrator.
+
+## Reset the practice schema
+
+If you want to rebuild the tables and sample data, first connect to `university` and run `reset.sql` from this project. For example:
+
+```text
+\i 'C:/Users/YourName/path-to-project/reset.sql'
+```
+
+This drops the `academic` schema and its contents while keeping the `university` database. Then run `02_tables/01_create_tables.sql` followed by `03_data/01_insert_sample_data.sql`. **The reset permanently removes all tables and data in `academic`**, including any changes you made there.
+
 ## Check where you are
 
 These are psql commands. Type one backslash, not two:
@@ -112,4 +133,4 @@ For more psql commands, see `11_psql/commands.md`.
 - Run the sample data file once. If you run it again, PostgreSQL may report that an email or course code already exists. This is because the examples prevent duplicate emails and course codes.
 - The roles lesson is optional and needs administrator access. Do not create login passwords or superusers for this beginner practice.
 
-If a command gives an error, first check that the prompt shows the database you expect and that you ran the lessons in order. Ask your instructor before dropping or resetting a database.
+If a command gives an error, first check that the prompt shows the database you expect and that you ran the lessons in order. Use the schema reset above only when you want to remove and recreate the practice tables and data.
